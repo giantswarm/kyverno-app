@@ -182,6 +182,16 @@ app.kubernetes.io/instance: "{{ template "kyverno-stack.name" . }}"
     rules:
       dns:
         {{- toYaml $cfg.fqdns | nindent 8 }}
+# DNS resolver on the node, such as AKS LocalDNS
+- toEntities:
+  - host
+  toPorts:
+  - ports:
+    - port: "53"
+      protocol: ANY
+    rules:
+      dns:
+        {{- toYaml $cfg.fqdns | nindent 8 }}
 # Allow image verification FQDNs connection
 - toFQDNs:
   {{- toYaml $cfg.fqdns | nindent 2 }}
