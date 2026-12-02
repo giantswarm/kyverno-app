@@ -260,6 +260,12 @@ spec:
         protocol: ANY
       - port: "53"
         protocol: ANY
+  - toEntities:
+    - host
+    toPorts:
+    - ports:
+      - port: "53"
+        protocol: ANY
   - toEndpoints:
     - matchLabels:
         app.kubernetes.io/component: ui
@@ -302,6 +308,12 @@ spec:
     - ports:
       - port: "1053"
         protocol: ANY
+      - port: "53"
+        protocol: ANY
+  - toEntities:
+    - host
+    toPorts:
+    - ports:
       - port: "53"
         protocol: ANY
   - toEndpoints:
@@ -407,6 +419,20 @@ spec:
       - ports:
           - port: "1053"
             protocol: ANY
+          - port: "53"
+            protocol: ANY
+        {{- if .Values.ciliumNetworkPolicy.admissionControllerExtraEgress.dnsSelector.rules }}
+        rules:
+          dns:
+            {{- with .Values.ciliumNetworkPolicy.admissionControllerExtraEgress.dnsSelector.rules -}}
+            {{ toYaml . | nindent 10 }}
+            {{- end }}
+        {{- end }}
+    # DNS resolver on the node, such as AKS LocalDNS
+    - toEntities:
+        - host
+      toPorts:
+      - ports:
           - port: "53"
             protocol: ANY
         {{- if .Values.ciliumNetworkPolicy.admissionControllerExtraEgress.dnsSelector.rules }}
