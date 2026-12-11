@@ -51,13 +51,13 @@
                         }
                     }
                 },
-                "aksLocalDNS": {
+                "localNodeDNS": {
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
                         "enabled": {
                             "type": "boolean",
-                            "description": "Allow DNS to the AKS LocalDNS resolver on the node."
+                            "description": "Allow DNS to a resolver on the node, such as AKS LocalDNS."
                         }
                     }
                 },

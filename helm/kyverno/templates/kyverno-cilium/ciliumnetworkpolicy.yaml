@@ -260,7 +260,7 @@ spec:
         protocol: ANY
       - port: "53"
         protocol: ANY
-  {{- with include "kyverno-stack.aksLocalDNSEgress" (dict "root" .) }}
+  {{- with include "kyverno-stack.localNodeDNSEgress" (dict "root" .) }}
   {{- . | nindent 2 }}
   {{- end }}
   - toEndpoints:
@@ -307,7 +307,7 @@ spec:
         protocol: ANY
       - port: "53"
         protocol: ANY
-  {{- with include "kyverno-stack.aksLocalDNSEgress" (dict "root" .) }}
+  {{- with include "kyverno-stack.localNodeDNSEgress" (dict "root" .) }}
   {{- . | nindent 2 }}
   {{- end }}
   - toEndpoints:
@@ -422,7 +422,7 @@ spec:
             {{ toYaml . | nindent 10 }}
             {{- end }}
         {{- end }}
-    {{- with include "kyverno-stack.aksLocalDNSEgress" (dict "root" . "rules" .Values.ciliumNetworkPolicy.admissionControllerExtraEgress.dnsSelector.rules) }}
+    {{- with include "kyverno-stack.localNodeDNSEgress" (dict "root" . "rules" .Values.ciliumNetworkPolicy.admissionControllerExtraEgress.dnsSelector.rules) }}
     {{- . | nindent 4 }}
     {{- end }}
     # Allow FQDNs connection

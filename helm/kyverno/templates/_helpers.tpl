@@ -158,9 +158,9 @@ app.kubernetes.io/instance: "{{ template "kyverno-stack.name" . }}"
 "helm.sh/hook-delete-policy": "before-hook-creation,hook-succeeded,hook-failed"
 {{- end -}}
 
-{{/* Egress to the AKS LocalDNS resolver on the node, rendered only when ciliumNetworkPolicy.aksLocalDNS.enabled is true. Takes the root context and optional DNS rules. */}}
-{{- define "kyverno-stack.aksLocalDNSEgress" -}}
-{{- if .root.Values.ciliumNetworkPolicy.aksLocalDNS.enabled -}}
+{{/* Egress to a DNS resolver on the node, such as AKS LocalDNS, rendered only when ciliumNetworkPolicy.localNodeDNS.enabled is true. Takes the root context and optional DNS rules. */}}
+{{- define "kyverno-stack.localNodeDNSEgress" -}}
+{{- if .root.Values.ciliumNetworkPolicy.localNodeDNS.enabled -}}
 - toEntities:
   - host
   toPorts:
@@ -199,7 +199,7 @@ app.kubernetes.io/instance: "{{ template "kyverno-stack.name" . }}"
     rules:
       dns:
         {{- toYaml $cfg.fqdns | nindent 8 }}
-{{- with include "kyverno-stack.aksLocalDNSEgress" (dict "root" . "rules" $cfg.fqdns) }}
+{{- with include "kyverno-stack.localNodeDNSEgress" (dict "root" . "rules" $cfg.fqdns) }}
 {{ . }}
 {{- end }}
 # Allow image verification FQDNs connection
