@@ -8,6 +8,9 @@ global:  # @schema skipProperties: true; additionalProperties: true
 # Create CiliumNetworkPolicy
 ciliumNetworkPolicy:
   enabled: true
+  aksLocalDNS:
+    # -- Allow DNS to the AKS LocalDNS resolver on the node.
+    enabled: false
   admissionControllerExtraEgress:
     enabled: false
     dnsSelector:

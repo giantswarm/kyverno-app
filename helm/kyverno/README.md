@@ -25,6 +25,7 @@ language.
 | global.podSecurityStandards.enforced | bool | `true` |  |
 | global.image.registry | string | `"gsoci.azurecr.io"` |  |
 | ciliumNetworkPolicy.enabled | bool | `true` |  |
+| ciliumNetworkPolicy.aksLocalDNS.enabled | bool | `false` | Allow DNS to the AKS LocalDNS resolver on the node. |
 | ciliumNetworkPolicy.admissionControllerExtraEgress.enabled | bool | `false` |  |
 | ciliumNetworkPolicy.admissionControllerExtraEgress.dnsSelector.rules | list | `[]` |  |
 | ciliumNetworkPolicy.admissionControllerExtraEgress.fqdnsConnection.port | string | `"443"` |  |

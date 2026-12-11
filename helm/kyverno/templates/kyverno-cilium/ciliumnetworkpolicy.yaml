@@ -260,12 +260,9 @@ spec:
         protocol: ANY
       - port: "53"
         protocol: ANY
-  - toEntities:
-    - host
-    toPorts:
-    - ports:
-      - port: "53"
-        protocol: ANY
+  {{- with include "kyverno-stack.aksLocalDNSEgress" (dict "root" .) }}
+  {{- . | nindent 2 }}
+  {{- end }}
   - toEndpoints:
     - matchLabels:
         app.kubernetes.io/component: ui
@@ -310,12 +307,9 @@ spec:
         protocol: ANY
       - port: "53"
         protocol: ANY
-  - toEntities:
-    - host
-    toPorts:
-    - ports:
-      - port: "53"
-        protocol: ANY
+  {{- with include "kyverno-stack.aksLocalDNSEgress" (dict "root" .) }}
+  {{- . | nindent 2 }}
+  {{- end }}
   - toEndpoints:
     - matchLabels:
         app.kubernetes.io/component: policy-reporter
@@ -428,20 +422,9 @@ spec:
             {{ toYaml . | nindent 10 }}
             {{- end }}
         {{- end }}
-    # DNS resolver on the node, such as AKS LocalDNS
-    - toEntities:
-        - host
-      toPorts:
-      - ports:
-          - port: "53"
-            protocol: ANY
-        {{- if .Values.ciliumNetworkPolicy.admissionControllerExtraEgress.dnsSelector.rules }}
-        rules:
-          dns:
-            {{- with .Values.ciliumNetworkPolicy.admissionControllerExtraEgress.dnsSelector.rules -}}
-            {{ toYaml . | nindent 10 }}
-            {{- end }}
-        {{- end }}
+    {{- with include "kyverno-stack.aksLocalDNSEgress" (dict "root" . "rules" .Values.ciliumNetworkPolicy.admissionControllerExtraEgress.dnsSelector.rules) }}
+    {{- . | nindent 4 }}
+    {{- end }}
     # Allow FQDNs connection
     - toFQDNs:
     {{- if .Values.ciliumNetworkPolicy.admissionControllerExtraEgress.fqdnsConnection.rules -}}
