@@ -51,16 +51,6 @@
                         }
                     }
                 },
-                "localNodeDNS": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                        "enabled": {
-                            "type": "boolean",
-                            "description": "Allow DNS to a resolver on the node, such as AKS LocalDNS."
-                        }
-                    }
-                },
                 "enabled": {
                     "type": "boolean"
                 },
@@ -92,6 +82,16 @@
                         "port": {
                             "type": "string",
                             "description": "Port for the FQDN connections."
+                        }
+                    }
+                },
+                "localNodeDNS": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean",
+                            "description": "Allow DNS to a resolver on the node, such as AKS LocalDNS."
                         }
                     }
                 }
