@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Optionally allow DNS to a resolver on the node, such as AKS LocalDNS, in the policies that allow DNS.
+
 ## [0.26.3] - 2026-11-26
 
 ### Fixed
