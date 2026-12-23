@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Allow PolicyExceptions in `policy-exceptions-migrated` (`policyExceptions.allowedPolexNamespaces`). kyverno-policy-operator writes the CEL PolicyExceptions for exception-recommender's migration bridges there.
+
 ### Fixed
 
 - Optionally allow DNS to a resolver on the node, such as AKS LocalDNS, in the policies that allow DNS.
